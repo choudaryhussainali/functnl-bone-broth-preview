@@ -7,23 +7,24 @@
 <title>FUNCTNL bone broth page designs</title>
 <style>
 body{margin:0;padding:clamp(32px,6vw,80px) 20px;background:#f7f3ec;color:#17171a;font:17px/1.5 system-ui,sans-serif}
-main{max-width:980px;margin:auto}
+main{max-width:1180px;margin:auto}
 h1{margin:0;font-size:clamp(26px,4vw,40px);line-height:1.15}
 p{margin:10px 0 32px;color:#5f594e}
-div{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px}
 a{display:block;overflow:hidden;border-radius:14px;background:#fff;color:inherit;font-weight:600;text-decoration:none}
 a:focus-visible{outline:2px solid #17171a;outline-offset:3px}
 img{display:block;width:100%;height:auto}
-span{display:block;padding:18px 20px}
+span{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;border-top:1px solid #ece5d9}
+b{padding:10px 18px;border-radius:8px;background:#fcb646;font-size:15px;white-space:nowrap}
 </style>
 </head>
 <body>
 <main>
 <h1>Bone broth page designs</h1>
-<p>Two versions to review. Both work on desktop and phone.</p>
+<p>Open a design to see the full page.</p>
 <div>
-<a href="fixed/"><img src="hero.webp" alt="" width="1200" height="1200"><span>Fixed version</span></a>
-<a href="earlier/"><img src="box.webp" alt="" width="1200" height="1200"><span>Earlier design</span></a>
+<a href="fixed/"><img src="fixed.webp" alt="" width="1093" height="800"><span>Fixed version<b>Open full page</b></span></a>
+<a href="earlier/"><img src="earlier.webp" alt="" width="1093" height="800"><span>Earlier design<b>Open full page</b></span></a>
 </div>
 </main>
 </body>
