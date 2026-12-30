@@ -2355,7 +2355,7 @@ Shopify.SignInWithShop.User.recognized = false;
                             <div class="fnb-fig">84</div><div class="fnb-lab">Kcal</div></div></div>
                   </div><div class="bbo" data-bbo role="radiogroup" aria-label="Choose your offer">
 <div class="bbo__card is-on" data-card="sub"><span class="bbo__flag" data-o="flag"></span><button type="button" class="bbo__top" role="radio" aria-checked="true" data-pick="sub"><span class="bbo__dot"></span><span><span class="bbo__t">Subscribe and save 23%</span><span class="bbo__s">Monthly. Skip or cancel any time.</span></span><span class="bbo__p"><b data-o="sub"></b><s data-o="was"></s></span></button>
-<div class="bbo__in"><p class="bbo__box">Included free with your first box:</p><ul class="bbo__list"><li><span>FUNCTNL Frother</span><span><s>£12.99</s><b class="bbo__free">Free</b></span></li><li><span>Performer creatine sachets <b class="bbo__x">x3</b></span><span><s>£3.99</s><b class="bbo__free">Free</b></span></li><li><span>UK delivery, every month</span><span><b class="bbo__free">Free</b></span></li></ul></div></div>
+<div class="bbo__in"><p class="bbo__box">Included free with your first box:</p><ul class="bbo__list"><li><span>FUNCTNL Frother</span><span><s>£12.99</s><b class="bbo__free">Free</b></span></li><li><span>Performer creatine sachets <b class="bbo__x">x3</b></span><span><s>£3.99</s><b class="bbo__free">Free</b></span></li><li><span>UK delivery, every month</span><span><s data-v="ship">£3.79</s><b class="bbo__free">Free</b></span></li></ul></div></div>
 <div class="bbo__card" data-card="once"><button type="button" class="bbo__top" role="radio" aria-checked="false" data-pick="once"><span class="bbo__dot"></span><span><span class="bbo__t">One-time purchase</span><span class="bbo__s">Bone broth only, no free gifts</span></span><span class="bbo__p"><b data-o="once"></b></span></button></div></div><div class="fnb-b fnb-b--price" style="--mt:0px;--mb:20px" id="fnb-price" >
                   <div
                     class="fnb-price"
@@ -4963,7 +4963,7 @@ function paint(){
  var d=q('[data-days]');d.innerHTML=n===1?'Have a scoop every day? <b>One pouch runs out halfway through the month.</b>':n===2?'<b>One scoop a day, all month.</b>':'<b>A scoop a day, with plenty left to share.</b>';
  all('[data-bbx-price]').forEach(function(e){set(e,'+'+gbp(each))});all('[data-bbx-per]').forEach(function(e){set(e,isSub?'a month':'one-time')});
  var worth=v.price*qty+EXTRA+2999*k,left=EXTRA+(v.price-sub)*qty+1000*k,V=function(n,t){set(q('[data-v="'+n+'"]'),t)};q('[data-deal]').classList.toggle('is-once',!isSub);
- V('n1',gbp(total));V('n2',isSub?gbp(worth):'');V('tag',isSub?'Save '+gbp(worth-total):'');
+ V('ship',v.price*qty+2999*k<4000?'£3.79':'');V('n1',gbp(total));V('n2',isSub?gbp(worth):'');V('tag',isSub?'Save '+gbp(worth-total):'');
  V('msg',isSub?gbp(total)+' a month. Cancel any time.':total<4000?'Add '+gbp(4000-total)+' for free UK delivery, or':'Free UK delivery included.');
  V('sw','Subscribe and save '+gbp(left));
  pills.forEach(function(p,j){set(q('.bbp__p',p),gbp(isSub?data.variants[j].plans[plan].price:data.variants[j].price))});
