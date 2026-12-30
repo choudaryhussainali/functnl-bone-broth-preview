@@ -794,7 +794,7 @@ Shopify.SignInWithShop.User.recognized = false;
 .fnb .bbo{display:grid;gap:12px;margin:0 0 24px}
 .fnb .bbo__card{position:relative;border:1.5px solid #d6d1c7;border-radius:12px;background:#fff;transition:border-color .2s,background-color .2s}
 .fnb .bbo__card.is-on{border-color:#17171a;background:#fff8ea}
-.fnb .bbo__flag{position:absolute;top:-12px;right:16px;padding:5px 11px;border-radius:5px;background:#17171a;color:#fcb646;font-size:12.5px;font-weight:700;line-height:1.1}
+.fnb .bbo__flag{position:absolute;top:-14px;right:16px;padding:5px 11px;border:1.5px solid;border-radius:5px;background:#ffe9e6;color:#c8141d;font-size:13.5px;font-weight:700;line-height:1.1}
 .fnb .bbo__top{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:18px 16px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .fnb .bbo__dot{width:22px;height:22px;border:2px solid #8b8578;border-radius:50%;background:#fff}
 .fnb .is-on .bbo__dot{border:7px solid #17171a}
@@ -876,7 +876,6 @@ Shopify.SignInWithShop.User.recognized = false;
 .fnb #fnb-pack_picker .fnb-pill b{font-size:16px;line-height:1.2}
 .fnb .fnb-pill .bbp__d{margin-top:3px;font:400 14px/1.3 'Outfit',sans-serif;color:#5f594e}
 .fnb .fnb-pill .bbp__p{margin-top:12px;font:600 20px/1 'Outfit',sans-serif;letter-spacing:-.01em;color:#17171a;font-variant-numeric:tabular-nums}
-.fnb #fnb-pack_picker .fnb-pill em{position:absolute;top:8px;left:8px;right:auto;transform:none;height:22px;padding:5px 9px;border-radius:99px;background:#fff;color:#17171a;font-size:12px;line-height:1;letter-spacing:0;text-transform:none;white-space:nowrap}
 .fnb .bbo__x{font-weight:800}
 /* price and button, open and light */
 .fnb .bbv{padding:22px 0 0;border-top:1px solid #e8e2d6;color:#17171a;font-family:'Outfit',sans-serif}
@@ -884,7 +883,7 @@ Shopify.SignInWithShop.User.recognized = false;
 .fnb .bbv__n p{margin:0;line-height:1}
 .fnb .bbv__n b{font-size:34px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .fnb .bbv__n s{margin-left:8px;font-size:19px;color:#6f695e}
-.fnb .bbv__n span{padding:8px 14px;border-radius:99px;background:#ffefcf;font-size:15px;font-weight:600;line-height:1}
+.fnb .bbv__n span{padding:8px 14px;border-radius:99px;background:#ffe9e6;color:#c8141d;font-size:15px;font-weight:700;line-height:1}
 .fnb .bbv__n span:empty{display:none}
 .fnb #fnb-buy_buttons .fnb-qty{display:none}
 .fnb #fnb-buy_buttons .fnb-atc{display:block}
@@ -4962,7 +4961,7 @@ var vstar_ai_summary_settings = {"home":{"is_active":0,"title_color":"#303030","
 var zone=q('[data-fnb-price-now]').closest('.fnb'),data=JSON.parse(q('[data-fnb-json]').textContent),plan=data.plans[0].id,box=q('[data-bbx]'),offer=q('[data-bbo]'),atc=q('[data-fnb-atc-label]'),atcBtn=q('[data-fnb-atc]');
 var checks=all('input',box),adds=all('[data-bbj-add]'),pills=all('[data-fnb-option]'),EXTRA=1698;
 var gbp=function(p){return '£'+(p/100).toFixed(2)},set=function(e,t){if(e&&e.textContent!==t)e.textContent=t},o=function(k,t){set(q('[data-o="'+k+'"]'),t)};
-pills.forEach(function(p,i){var n=i+1;p.innerHTML='<span class="bbp__pic"><img src="'+PACKS[i]+'" alt="" width="310" height="360">'+(i===1?'<em>Full month</em>':'')+'</span><b>'+n+(n>1?' pouches':' pouch')+'</b><span class="bbp__d">Lasts '+n*15+' days</span><span class="bbp__p"></span>'});q('.fnb-pills').style.setProperty('--fnb-dim',1);q('.fnb-pills').style.setProperty('--fnb-dim-hover',1);
+pills.forEach(function(p,i){var n=i+1;p.innerHTML='<span class="bbp__pic"><img src="'+PACKS[i]+'" alt="" width="310" height="360"></span><b>'+n+(n>1?' pouches':' pouch')+'</b><span class="bbp__d">'+n*15+' servings</span><span class="bbp__p"></span>'});q('.fnb-pills').style.setProperty('--fnb-dim',1);q('.fnb-pills').style.setProperty('--fnb-dim-hover',1);
 q('.fnb-variants__label').textContent='How many pouches?';
 q('.fnb-pills').insertAdjacentHTML('afterend','<p class="bbo-days" data-days></p>');
 function paint(){
@@ -4970,7 +4969,7 @@ function paint(){
  o('sub',gbp(sub));o('was',gbp(v.price));o('once',gbp(v.price));o('flag','Save '+gbp(save)+' on your first box');
  
  all('[data-card]',offer).forEach(function(c){var on=(c.dataset.card==='sub')===isSub;c.classList.toggle('is-on',on);q('[role=radio]',c).setAttribute('aria-checked',on)});
- var d=q('[data-days]');d.innerHTML='<b>'+gbp((isSub?sub:v.price)/(n*15))+' a serving.</b> '+(n===1?'Have it daily? <button type="button">Choose 2 for a full month</button>':n===2?'One scoop a day, all month.':'A scoop a day, with plenty left to share.');
+ var d=q('[data-days]');d.innerHTML='<b>'+gbp((isSub?sub:v.price)/(n*15))+' a serving.</b> '+(n===1?'Want more? <button type="button">Choose 2 for 30 servings</button>':n*15+' servings, 20g each.');
  all('[data-bbx-price]').forEach(function(e){set(e,'+'+gbp(each))});all('[data-bbx-per]').forEach(function(e){set(e,isSub?'a month':'one-time')});
  var worth=v.price*qty+EXTRA+2999*k,left=EXTRA+(v.price-sub)*qty+1000*k,V=function(n,t){set(q('[data-v="'+n+'"]'),t)};q('[data-deal]').classList.toggle('is-once',!isSub);
  V('ship',v.price*qty+2999*k<4000?'£3.79':'');V('n1',gbp(total));V('n2',isSub?gbp(worth):'');V('tag',isSub?'Save '+gbp(worth-total)+' today':'');
